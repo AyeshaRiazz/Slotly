@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'admin_login.dart';
 import 'admin_dashboard.dart';
 import '../services/firebase_service.dart'; // Import our REST API service
-
+import 'patientLogin.dart';
 class HomeScreen extends StatelessWidget {
   // Main theme colors
   final Color primaryColor = Color(0xFFED7D6D); // Coral
@@ -72,8 +72,11 @@ class HomeScreen extends StatelessWidget {
             label: "Patient",
             colors: [secondaryColor, Color(0xFF5A9A94)],
             onTap: () {
-              // Will implement patient logic later
-              print('Patient button clicked');
+              // Navigate to Patient Login Screen
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => PatientLoginScreen()),
+              );
             },
           ),
           SizedBox(width: 12),
