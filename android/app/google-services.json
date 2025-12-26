@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "753936849336",
+    "project_id": "slotly-aa835",
+    "storage_bucket": "slotly-aa835.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:753936849336:android:d2531d01bc51bec004d74d",
+        "android_client_info": {
+          "package_name": "com.example.slotly_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAva649fSkfvuJJ9ZoyP9dyiRhAYUhkd1w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
