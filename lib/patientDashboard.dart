@@ -26,7 +26,6 @@ class _PatientDashboardState extends State<PatientDashboard> {
   String _patientId = "";
   int _upcomingAppointments = 0;
   bool _isLoading = true;
-  final String _whatsappNumber = "+923276935970";
   List<Map<String, dynamic>> _allAppointments = [];
 
   @override
@@ -77,20 +76,6 @@ class _PatientDashboardState extends State<PatientDashboard> {
       print('❌ Error loading dashboard: $e');
     } finally {
       setState(() => _isLoading = false);
-    }
-  }
-
-  void _launchWhatsApp() async {
-    final url = 'https://wa.me/$_whatsappNumber?text=Hello, I have a question about my appointment.';
-    if (await canLaunch(url)) {
-      await launch(url);
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Could not launch WhatsApp'),
-          backgroundColor: primaryColor,
-        ),
-      );
     }
   }
 
@@ -219,6 +204,7 @@ class _PatientDashboardState extends State<PatientDashboard> {
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: secondaryColor,
+                        foregroundColor: Colors.white,
                       ),
                       child: Text('BOOK APPOINTMENT'),
                     ),
@@ -638,6 +624,7 @@ class _PatientDashboardState extends State<PatientDashboard> {
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: secondaryColor,
+                    foregroundColor: Colors.white,
                     padding: EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -889,7 +876,7 @@ class _PatientDashboardState extends State<PatientDashboard> {
 
   Widget _buildWelcomeHeader() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+      padding: EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [primaryColor, secondaryColor],
@@ -908,44 +895,154 @@ class _PatientDashboardState extends State<PatientDashboard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Welcome text with greeting based on time of day
           Text(
-            'Welcome back,',
+            _getGreeting(),
             style: TextStyle(
-              fontSize: 18,
+              fontSize: 14,
               color: Colors.white.withOpacity(0.9),
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.2,
             ),
           ),
           SizedBox(height: 8),
           Text(
-            _patientName,
+            'WELCOME TO SLOTLY',
             style: TextStyle(
-              fontSize: 32,
-              fontWeight: FontWeight.w800,
+              fontSize: 24,
               color: Colors.white,
-              letterSpacing: -0.5,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.0,
             ),
           ),
-          SizedBox(height: 16),
-          Divider(color: Colors.white.withOpacity(0.3)),
-          SizedBox(height: 16),
+          SizedBox(height: 12),
+          Divider(color: Colors.white.withOpacity(0.3), height: 1),
+          SizedBox(height: 12),
+
+          // Compact stats row
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Icon(Icons.calendar_today, color: Colors.white, size: 20),
-              SizedBox(width: 12),
-              Text(
-                DateFormat('EEEE, MMMM dd, yyyy').format(DateTime.now()),
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w500,
-                ),
+              // Today's date
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(Icons.calendar_today, color: Colors.white, size: 16),
+                  ),
+                  SizedBox(width: 8),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Today',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.white.withOpacity(0.8),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Text(
+                        DateFormat('MMM dd, yyyy').format(DateTime.now()),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+
+              // Day of week
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(Icons.schedule, color: Colors.white, size: 16),
+                  ),
+                  SizedBox(width: 8),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Day',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.white.withOpacity(0.8),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Text(
+                        DateFormat('EEEE').format(DateTime.now()),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+
+              // Health reminder
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(6),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(Icons.health_and_safety, color: Colors.white, size: 16),
+                  ),
+                  SizedBox(width: 8),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Health Tip',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: Colors.white.withOpacity(0.8),
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Text(
+                        'Stay Active',
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ],
           ),
         ],
       ),
     );
+  }
+
+// Helper method to get greeting based on time of day
+  String _getGreeting() {
+    final hour = DateTime.now().hour;
+    if (hour < 12) return 'GOOD MORNING';
+    if (hour < 17) return 'GOOD AFTERNOON';
+    return 'GOOD EVENING';
   }
 
   Widget _buildStatsCard() {
@@ -1076,51 +1173,24 @@ class _PatientDashboardState extends State<PatientDashboard> {
             ),
           ),
           SizedBox(height: 20),
-          GridView.count(
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            crossAxisCount: 2,
-            crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-            childAspectRatio: 1.5,
+          Row(
             children: [
-              _buildActionButton(
-                'My Appointments',
-                Icons.calendar_today,
-                secondaryColor,
-                _showAppointmentsModal,
+              Expanded(
+                child: _buildActionButton(
+                  'My Appointments',
+                  Icons.calendar_today,
+                  secondaryColor,
+                  _showAppointmentsModal,
+                ),
               ),
-              _buildActionButton(
-                'Medical History',
-                Icons.history,
-                primaryColor,
-                    () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Medical history feature coming soon'),
-                      backgroundColor: primaryColor,
-                    ),
-                  );
-                },
-              ),
-              _buildActionButton(
-                'Health Tips',
-                Icons.health_and_safety,
-                Color(0xFF6AB1AB),
-                    () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Health tips feature coming soon'),
-                      backgroundColor: Color(0xFF6AB1AB),
-                    ),
-                  );
-                },
-              ),
-              _buildActionButton(
-                'Contact Clinic',
-                Icons.location_on,
-                Color(0xFFED7D6D),
-                _launchWhatsApp,
+              SizedBox(width: 16),
+              Expanded(
+                child: _buildActionButton(
+                  'About Slotly',
+                  Icons.info_outline,
+                  primaryColor,
+                  _showAboutSlotlyModal,
+                ),
               ),
             ],
           ),
@@ -1131,31 +1201,399 @@ class _PatientDashboardState extends State<PatientDashboard> {
 
   Widget _buildActionButton(String label, IconData icon, Color color, VoidCallback onTap) {
     return InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(15),
-        child: Container(
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(15),
-            border: Border.all(color: color.withOpacity(0.2), width: 1),
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(15),
+      child: Container(
+        height: 140,
+        decoration: BoxDecoration(
+          color: color.withOpacity(0.1),
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: color.withOpacity(0.2), width: 1),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: color.withOpacity(0.2),
+              ),
+              child: Icon(icon, color: color, size: 32),
+            ),
+            SizedBox(height: 16),
+            Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: textColor,
+                fontWeight: FontWeight.w700,
+                fontSize: 14,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _showAboutSlotlyModal() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) => Container(
+        height: MediaQuery.of(context).size.height * 0.85,
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(30),
+            topRight: Radius.circular(30),
           ),
+        ),
+        child: SingleChildScrollView(
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: color, size: 32),
-              SizedBox(height: 12),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: textColor,
-                  fontWeight: FontWeight.w600,
-                  fontSize: 13,
+              // Header
+              Container(
+                padding: EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(30),
+                    topRight: Radius.circular(30),
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 10,
+                      offset: Offset(0, -2),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  children: [
+                    IconButton(
+                      icon: Icon(Icons.arrow_back, color: textColor),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                    SizedBox(width: 10),
+                    Text(
+                      'About Slotly',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                        color: textColor,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              Padding(
+                padding: EdgeInsets.all(24),
+                child: Column(
+                  children: [
+                    // Logo/Icon
+                    Container(
+                      width: 100,
+                      height: 100,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [primaryColor, secondaryColor],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: primaryColor.withOpacity(0.3),
+                            blurRadius: 15,
+                            offset: Offset(0, 5),
+                          ),
+                        ],
+                      ),
+                      child: Icon(
+                        Icons.medical_services,
+                        color: Colors.white,
+                        size: 48,
+                      ),
+                    ),
+
+                    SizedBox(height: 24),
+
+                    Text(
+                      'Welcome to Slotly',
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.w900,
+                        color: textColor,
+                        letterSpacing: -0.5,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+
+                    SizedBox(height: 8),
+
+                    Text(
+                      'Your Trusted Healthcare Companion',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: subtleGray,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+
+                    SizedBox(height: 32),
+
+                    // Features
+                    _buildFeatureItem(
+                      '🩺 Easy Doctor Booking',
+                      'Book appointments with top specialists in just a few taps.',
+                      Icons.calendar_today,
+                    ),
+                    _buildFeatureItem(
+                      '⏰ Real-time Availability',
+                      'See available time slots and book instantly.',
+                      Icons.access_time_filled,
+                    ),
+                    _buildFeatureItem(
+                      '📱 Appointment Management',
+                      'View, cancel, or reschedule appointments easily.',
+                      Icons.manage_history,
+                    ),
+                    _buildFeatureItem(
+                      '🔒 Secure & Private',
+                      'Your health information is protected with end-to-end security.',
+                      Icons.security,
+                    ),
+
+                    SizedBox(height: 32),
+
+                    // Mission Section
+                    Container(
+                      padding: EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: secondaryColor.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: secondaryColor.withOpacity(0.2)),
+                      ),
+                      child: Column(
+                        children: [
+                          Icon(
+                            Icons.health_and_safety,
+                            color: secondaryColor,
+                            size: 36,
+                          ),
+                          SizedBox(height: 16),
+                          Text(
+                            'Our Mission',
+                            style: TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w800,
+                              color: secondaryColor,
+                            ),
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            'To make healthcare accessible, convenient, and efficient for everyone. We bridge the gap between patients and healthcare providers through technology.',
+                            style: TextStyle(
+                              color: subtleGray,
+                              fontSize: 15,
+                              height: 1.6,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    SizedBox(height: 24),
+
+                    // Contact Info
+                    Container(
+                      padding: EdgeInsets.all(20),
+                      decoration: BoxDecoration(
+                        color: primaryColor.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(20),
+                        border: Border.all(color: primaryColor.withOpacity(0.2)),
+                      ),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.email, color: primaryColor, size: 20),
+                              SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Email',
+                                      style: TextStyle(
+                                        color: subtleGray,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    Text(
+                                      'support@slotly.com',
+                                      style: TextStyle(
+                                        color: textColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 16),
+                          Row(
+                            children: [
+                              Icon(Icons.phone, color: primaryColor, size: 20),
+                              SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Phone',
+                                      style: TextStyle(
+                                        color: subtleGray,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    Text(
+                                      '+1 (800) 123-4567',
+                                      style: TextStyle(
+                                        color: textColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 16),
+                          Row(
+                            children: [
+                              Icon(Icons.access_time, color: primaryColor, size: 20),
+                              SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Hours',
+                                      style: TextStyle(
+                                        color: subtleGray,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    Text(
+                                      'Mon-Fri: 9AM-6PM | Sat: 10AM-2PM',
+                                      style: TextStyle(
+                                        color: textColor,
+                                        fontWeight: FontWeight.w600,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    SizedBox(height: 32),
+
+                    ElevatedButton(
+                      onPressed: () => Navigator.pop(context),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: secondaryColor,
+                        foregroundColor: Colors.white,
+                        padding: EdgeInsets.symmetric(horizontal: 40, vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: Text(
+                        'GOT IT',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+
+                    SizedBox(height: 20),
+                  ],
                 ),
               ),
             ],
           ),
-        )
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFeatureItem(String title, String description, IconData icon) {
+    return Container(
+      margin: EdgeInsets.only(bottom: 20),
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 50,
+            height: 50,
+            decoration: BoxDecoration(
+              color: secondaryColor.withOpacity(0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: secondaryColor, size: 24),
+          ),
+          SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                    color: textColor,
+                  ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  description,
+                  style: TextStyle(
+                    color: subtleGray,
+                    fontSize: 14,
+                    height: 1.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -1294,13 +1732,6 @@ class _PatientDashboardState extends State<PatientDashboard> {
             _buildHealthAssistant(),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _launchWhatsApp,
-        backgroundColor: Color(0xFF25D366), // WhatsApp green
-        child: Icon(Icons.chat, color: Colors.white, size: 28),
-        shape: CircleBorder(),
-        tooltip: 'Chat with Support',
       ),
     );
   }

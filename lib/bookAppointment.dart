@@ -76,7 +76,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
             SizedBox(width: 12),
             Expanded(
               child: Text(
-                doctor.name,
+                'Dr. ${doctor.name}',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
@@ -154,6 +154,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: secondaryColor,
+              foregroundColor: Colors.white
             ),
             child: Text('BOOK NOW'),
           ),
@@ -636,7 +637,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                           Icon(Icons.attach_money, size: 14, color: subtleGray),
                           SizedBox(width: 4),
                           Text(
-                            '\$${doctor.fees}',
+                            '${doctor.fees}',
                             style: TextStyle(
                               color: textColor,
                               fontWeight: FontWeight.w600,
@@ -677,6 +678,7 @@ class _BookAppointmentScreenState extends State<BookAppointmentScreen> {
                     onPressed: () => _showBookingDialog(doctor),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: secondaryColor,
+                      foregroundColor: Colors.white,
                     ),
                     child: Text('Book Now'),
                   ),
