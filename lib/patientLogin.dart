@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/firebase_service.dart';
 import 'patientSignup.dart'; // We'll create this next
-// import 'patient_dashboard.dart'; // Uncomment when you create this
+ import 'patientDashboard.dart'; // Uncomment when you create this
 
 class PatientLoginScreen extends StatefulWidget {
   const PatientLoginScreen({Key? key}) : super(key: key);
@@ -98,25 +98,12 @@ class _PatientLoginScreenState extends State<PatientLoginScreen> {
         await prefs.setString('patient_id_token', idToken);
 
         // Navigate to patient dashboard
-        // Navigator.pushReplacement(
-        //   context,
-        //   MaterialPageRoute(builder: (context) => PatientDashboard()),
-        // );
+        Navigator.pushReplacement(
+        context,
+         MaterialPageRoute(builder: (context) => PatientDashboard()),
+        );
 
         // For now, just go back with success message
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Row(
-              children: [
-                Icon(Icons.check_circle, color: Colors.white, size: 20),
-                SizedBox(width: 8),
-                Text('Login successful! Redirecting...'),
-              ],
-            ),
-            backgroundColor: secondaryColor,
-            duration: Duration(seconds: 2),
-          ),
-        );
 
         Future.delayed(Duration(seconds: 1), () {
           Navigator.pop(context);

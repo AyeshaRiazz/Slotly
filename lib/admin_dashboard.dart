@@ -10,7 +10,7 @@ class AdminDashboard extends StatelessWidget {
   const AdminDashboard({Key? key}) : super(key: key);
 
   Future<void> _logout(BuildContext context) async {
-    await FirebaseService.logout();
+    await FirebaseService.logoutAdmin();
 
     // Navigate back to HOME SCREEN
     Navigator.pushAndRemoveUntil(
