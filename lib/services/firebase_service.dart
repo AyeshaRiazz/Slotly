@@ -2,10 +2,11 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:slotly_app/models/doctor.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class FirebaseService {
   // Copy API key from firebase_options.dart
-  static const String apiKey = 'AIzaSyAva649fSkfvuJJ9ZoyP9dyiRhAYUhkd1w';
+  static String apiKey = dotenv.env['GEMINI_API_KEY'] ?? '';
   static const String projectId = 'slotly-aa835';
 
   // REST API URLs
