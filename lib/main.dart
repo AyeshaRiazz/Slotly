@@ -1,3 +1,4 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter/material.dart';
 import 'splashScreen.dart';
 import 'home_screen.dart';
@@ -5,7 +6,10 @@ import 'admin_login.dart';
 import 'admin_signup.dart';
 import 'admin_dashboard.dart';
 
-void main() {
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
   runApp(const MyApp());
 }
 

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../services/firebase_service.dart';
 import 'bookAppointment.dart';
+import 'ai_health_chat.dart';
 
 class PatientDashboard extends StatefulWidget {
   const PatientDashboard({Key? key}) : super(key: key);
@@ -1598,95 +1599,200 @@ class _PatientDashboardState extends State<PatientDashboard> {
   }
 
   Widget _buildHealthAssistant() {
-    return Container(
-      margin: EdgeInsets.only(top: 20, bottom: 30),
-      padding: EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [primaryColor.withOpacity(0.1), secondaryColor.withOpacity(0.1)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: secondaryColor.withOpacity(0.2), width: 1),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: secondaryColor,
-                ),
-                child: Icon(Icons.medical_information, color: Colors.white, size: 24),
-              ),
-              SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'AI Health Assistant',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: textColor,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Powered by Gemini AI',
-                      style: TextStyle(
-                        color: subtleGray,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => AIHealthChatScreen(),
+          ),
+        );
+      },
+      child: Container(
+        margin: EdgeInsets.only(top: 20, bottom: 30),
+        padding: EdgeInsets.all(24),
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            colors: [
+              Color(0xFFFFF0F5),  // Light pink
+              Color(0xFFF0F8FF),  // Light blue
             ],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           ),
-          SizedBox(height: 20),
-          Text(
-            'Coming Soon: Get instant answers to your health questions with our AI assistant.',
-            style: TextStyle(
-              color: subtleGray,
-              fontSize: 14,
-              height: 1.6,
+          borderRadius: BorderRadius.circular(25),
+          boxShadow: [
+            BoxShadow(
+              color: Color(0xFFFFB6C1).withOpacity(0.3),
+              blurRadius: 25,
+              offset: Offset(0, 8),
             ),
+            BoxShadow(
+              color: Colors.white.withOpacity(0.9),
+              blurRadius: 25,
+              offset: Offset(0, -8),
+
+            ),
+          ],
+          border: Border.all(
+            color: Colors.white.withOpacity(0.5),
+            width: 1,
           ),
-          SizedBox(height: 20),
-          Container(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('AI Health Assistant coming soon'),
-                    backgroundColor: secondaryColor,
+        ),
+        child: Row(
+          children: [
+            // Animated AI Avatar
+            Container(
+              width: 70,
+              height: 70,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Color(0xFFFFB6C1),
+                    Color(0xFFFF69B4),
+                  ],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0xFFFF69B4).withOpacity(0.4),
+                    blurRadius: 15,
+                    offset: Offset(0, 5),
                   ),
-                );
-              },
-              icon: Icon(Icons.arrow_forward, size: 18),
-              label: Text(
-                'LEARN MORE',
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                ),
+                ],
               ),
-              style: OutlinedButton.styleFrom(
-                side: BorderSide(color: secondaryColor, width: 1.5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                padding: EdgeInsets.symmetric(vertical: 14),
+              child: Stack(
+                children: [
+                  Center(
+                    child: Icon(
+                      Icons.health_and_safety,
+                      color: Colors.white,
+                      size: 32,
+                    ),
+                  ),
+                  // Pulsing animation
+                  Positioned.fill(
+                    child: ClipOval(
+                      child: AnimatedContainer(
+                        duration: Duration(seconds: 2),
+                        curve: Curves.easeInOut,
+                        decoration: BoxDecoration(
+                          gradient: RadialGradient(
+                            colors: [
+                              Colors.white.withOpacity(0.3),
+                              Colors.transparent,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ),
-        ],
+
+            SizedBox(width: 20),
+
+            // Text Content
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        'AI Health Buddy',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: textColor,
+                          letterSpacing: -0.3,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: secondaryColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          'NEW',
+                          style: TextStyle(
+                            fontSize: 10,
+                            color: secondaryColor,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0.5,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: 8),
+
+                  Text(
+                    'Your cute AI friend for gentle health guidance 🌸',
+                    style: TextStyle(
+                      color: subtleGray,
+                      fontSize: 13,
+                      height: 1.4,
+                    ),
+                  ),
+
+                  SizedBox(height: 16),
+
+                  Container(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => AIHealthChatScreen(),
+                          ),
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: Color(0xFFFF69B4),
+                        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 24),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        elevation: 0,
+                        shadowColor: Colors.transparent,
+                        side: BorderSide(
+                          color: Color(0xFFFFB6C1).withOpacity(0.5),
+                          width: 1,
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Chat Now',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14,
+                            ),
+                          ),
+                          SizedBox(width: 8),
+                          Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 18,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

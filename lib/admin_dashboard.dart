@@ -79,7 +79,8 @@ class AdminDashboard extends StatelessWidget {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => RegisterDoctorScreen(), // Your target screen
+                              builder: (context) =>
+                                  RegisterDoctorScreen(), // Your target screen
                             ),
                           );
                         },
@@ -88,7 +89,8 @@ class AdminDashboard extends StatelessWidget {
                       _doctorActionCard(
                         title: 'View Doctors',
                         icon: Icons.people_alt_rounded,
-                        color: const Color(0xFFEC407A), // Using the pink accent color[citation:3]
+                        color: const Color(0xFFEC407A),
+                        // Using the pink accent color[citation:3]
                         onTap: () {
                           print('View Doctors clicked');
                           Navigator.push(
@@ -113,20 +115,21 @@ class AdminDashboard extends StatelessWidget {
                           );
                         },
                       ),
-              _doctorActionCard(
-                title: 'Delete Doctor',
-                icon: Icons.delete_outline_rounded,
-                color: const Color(0xFFE53935), // Red color for delete action
-                onTap: () {
-                  print('Delete Doctor clicked');
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const DeleteDoctorScreen(),
-                    ),
-                  );
-                },
-              ),
+                      _doctorActionCard(
+                        title: 'Delete Doctor',
+                        icon: Icons.delete_outline_rounded,
+                        color: const Color(0xFFE53935),
+                        // Red color for delete action
+                        onTap: () {
+                          print('Delete Doctor clicked');
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const DeleteDoctorScreen(),
+                            ),
+                          );
+                        },
+                      ),
                     ],
                   ),
                   const SizedBox(height: 32),
@@ -376,16 +379,20 @@ class AdminDashboard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _statItem('Total Doctors', '24', Icons.medical_services, const Color(0xFF6AB1AB)),
-              _statItem('Appointments', '156', Icons.calendar_today, const Color(0xFFED7D6D)),
+              _statItem('Total Doctors', '24', Icons.medical_services,
+                  const Color(0xFF6AB1AB)),
+              _statItem('Appointments', '156', Icons.calendar_today,
+                  const Color(0xFFED7D6D)),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _statItem('Available', '18', Icons.check_circle, const Color(0xFF4CAF50)),
-              _statItem('On Leave', '6', Icons.beach_access, const Color(0xFFFF9800)),
+              _statItem('Available', '18', Icons.check_circle,
+                  const Color(0xFF4CAF50)),
+              _statItem(
+                  'On Leave', '6', Icons.beach_access, const Color(0xFFFF9800)),
             ],
           ),
         ],
